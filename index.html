@@ -340,30 +340,23 @@ video.bg{width:104%;height:104%;object-fit:cover}
 .end h2{font-size:96px;font-stretch:82%;line-height:1}
 .end p{font-size:28px;color:var(--mute);max-width:900px;line-height:1.4}
 .k1 .end{opacity:0}
-.thx{position:absolute;inset:0;padding:96px 40px 70px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px;background:#050608;opacity:0;transition:opacity .8s}
+.thx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;opacity:0;transition:opacity 1.2s .5s;background:#000}
 .k1 .thx{opacity:1}
-.thx .tile,.thx .pgm{position:relative;overflow:hidden;background:#0d0f14;outline:1px solid #262b35}
-.thx .tile{opacity:0;transform:scale(.94);transition:opacity .7s var(--soft) var(--d),transform .9s var(--soft) var(--d),outline-color .25s}
-.k1 .thx .tile{opacity:1;transform:none}
-.thx .tile video,.thx .tile i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;filter:brightness(.62) saturate(1.05)}
-.k1 .thx .tile i{animation:kb 14s ease-in-out infinite alternate}
-.thx .tile.cut{outline:3px solid var(--red);z-index:1}
-.thx .tile.cut video,.thx .tile.cut i{filter:brightness(.9) saturate(1.1)}
-.thx .lab{position:absolute;left:10px;bottom:9px;z-index:2;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;display:flex;gap:8px}
-.thx .lab em{font-style:normal;color:var(--mute)}
-.thx .tile.cut .lab em{color:var(--red)}
-.thx .pgm{grid-column:2/4;grid-row:2;outline:3px solid var(--red);opacity:0;transform:scale(.9);transition:opacity 1s var(--soft) 1.5s,transform 1.2s var(--soft) 1.5s;display:flex;align-items:center;justify-content:center}
-.k1 .thx .pgm{opacity:1;transform:none}
-.thx .pgm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.28) saturate(1.15)}
-.thx .pgm::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 20%,rgba(0,0,0,.7) 100%)}
-.thx .pgm .lab{background:var(--red)}
-.thxc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.thx h2{font-size:96px;font-stretch:80%;line-height:.95;margin:0}
-.thx p{font:500 14px var(--mono);letter-spacing:.3em;color:var(--red);margin:0}
-.thx .tt{font-size:28px;font-weight:600;letter-spacing:-.01em;opacity:0;transform:translateY(10px);transition:all 1s ease 2.6s}
-.thx .nm{font-size:14px;color:var(--mute);opacity:0;transition:opacity 1s ease 3.2s}
+.thx h2{font-size:150px;font-stretch:80%;margin:0}
+.thx p{font:500 18px var(--mono);letter-spacing:.3em;color:var(--red);margin:0}
+.thx .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;filter:brightness(.3) saturate(1.15);opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s ease-out}
+.thx .bg.show{opacity:1;transform:scale(1)}
+.thx::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.thxc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.thx .tt{font-size:44px;font-weight:600;letter-spacing:-.01em;opacity:0;transform:translateY(14px);transition:all 1s ease 1.6s}
+.thx .nm{font-size:20px;color:var(--mute);opacity:0;transition:opacity 1s ease 2.3s}
 .k1 .thx .tt{opacity:1;transform:none}
 .k1 .thx .nm{opacity:1}
+.thx .l3{position:absolute;left:60px;bottom:78px;z-index:1;display:flex;align-items:center;gap:12px;font:600 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity 1s ease 3s}
+.k1 .thx .l3{opacity:.85}
+.thx .l3 b{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.thx .l3 span{transition:opacity .5s}
+.thx .l3.sw span{opacity:0}
 
 .notes{display:none}
 
@@ -653,19 +646,7 @@ body.idle{cursor:none}
     <h2 class="in" style="--d:.6s">Dietro ogni spettacolo c'è chi lo pensa.</h2>
     <p class="in" style="--d:1.2s">La produzione la facciamo ogni giorno, anche nelle piccole cose. Prima di qualsiasi cosa, c'è sempre un pensiero.</p>
   </div>
-  <div class="thx" id="wall">
-    <div class="tile" style="--d:0.15s"><video class="vbg" src="oa2.mp4" poster="onair.jpg" muted loop playsinline preload="metadata"></video><b class="lab"><em>CAM 1</em>On Air Rossellini</b></div>
-    <div class="tile" style="--d:0.27s"><i style="background-image:url(openday_cam.jpg)"></i><b class="lab"><em>CAM 2</em>Open day 2025</b></div>
-    <div class="tile" style="--d:0.39s"><video class="vbg" src="fest100.mp4" poster="festival.jpg" muted loop playsinline preload="metadata"></video><b class="lab"><em>CAM 3</em>100 Giorni Festival</b></div>
-    <div class="tile" style="--d:0.51s"><i style="background-image:url(fest_notte.jpg)"></i><b class="lab"><em>CAM 4</em>Festival · la notte</b></div>
-    <div class="tile" style="--d:0.63s"><i style="background-image:url(openday_simone.jpg)"></i><b class="lab"><em>CAM 5</em>Open day · in regia</b></div>
-    <div class="pgm"><video class="vbg" src="montaggio.mp4" poster="musical.jpg" muted loop playsinline preload="auto"></video><div class="thxc"><p>FINE TRASMISSIONE</p><h2>Grazie.</h2><div class="tt">Il pensiero che regge lo spettacolo</div><div class="nm">Simone Pellegrino · Cinema e TV Production · ITS Academy Roberto Rossellini</div></div><b class="lab">PGM · Montaggio</b></div>
-    <div class="tile" style="--d:0.75s"><video class="vbg" src="mc1.mp4" muted loop playsinline preload="metadata"></video><b class="lab"><em>CAM 6</em>Riprese multicam</b></div>
-    <div class="tile" style="--d:0.87s"><i style="background-image:url(regia.jpg)"></i><b class="lab"><em>CAM 7</em>La regia</b></div>
-    <div class="tile" style="--d:0.99s"><video class="vbg" src="showreel.mp4" muted loop playsinline preload="metadata"></video><b class="lab"><em>CAM 8</em>Samarcanda</b></div>
-    <div class="tile" style="--d:1.11s"><video class="vbg" src="v_catch.mp4" muted loop playsinline preload="metadata"></video><b class="lab"><em>CAM 9</em>Musical in timecode</b></div>
-    <div class="tile" style="--d:1.23s"><i style="background-image:url(musical.jpg)"></i><b class="lab"><em>CAM 10</em>Il musical</b></div>
-  </div>
+  <div class="thx" id="thx"><video class="bg show" data-l="Musical · il montaggio" src="montaggio.mp4" poster="musical.jpg" muted loop playsinline preload="auto"></video><video class="bg" data-l="Samarcanda" src="showreel.mp4" muted loop playsinline preload="auto"></video><i class="bg" data-l="100 Giorni Festival" style="background-image:url(festival.jpg)"></i><video class="bg" data-l="100 Giorni Festival · la sera" src="fest100.mp4" poster="festival.jpg" muted loop playsinline preload="metadata"></video><i class="bg" data-l="Open day 2025" style="background-image:url(openday_cam.jpg)"></i><video class="bg" data-l="Riprese multicam" src="mc1.mp4" muted loop playsinline preload="metadata"></video><i class="bg" data-l="Festival · la notte" style="background-image:url(fest_notte.jpg)"></i><video class="bg" data-l="Musical in timecode" src="v_catch.mp4" muted loop playsinline preload="metadata"></video><i class="bg" data-l="On Air Rossellini · in regia" style="background-image:url(onair_regia.jpg)"></i><i class="bg" data-l="La regia" style="background-image:url(regia.jpg)"></i><div class="thxc"><p>FINE TRASMISSIONE</p><h2>Grazie.</h2><div class="tt">Il pensiero che regge lo spettacolo</div><div class="nm">Simone Pellegrino · Cinema e TV Production · ITS Academy Roberto Rossellini</div></div><div class="l3"><b></b><span>Musical · il montaggio</span></div></div>
   </section>
 
 <div id="edge"></div>
@@ -766,10 +747,17 @@ let t8=0,lastP=0,last8=performance.now();
     lastP=p}
   requestAnimationFrame(loop)})(performance.now());
 
-// muro finale: stacchi sui monitor
-const wt=[...document.querySelectorAll('#wall .tile')];let wc=-1;
-setInterval(()=>{const s=sc[i];if(s.id!=='s10'||!s.classList.contains('k1'))return;let n;do{n=Math.floor(Math.random()*wt.length)}while(n===wc);
-  wt.forEach((t,j)=>t.classList.toggle('cut',j===n));wc=n},1900);
+// chiusura: sfondi a tutto schermo che si alternano, si parte dal musical
+const thxL=[...document.querySelectorAll('#thx .bg')],l3=document.querySelector('#thx .l3'),l3t=l3.querySelector('span');let ti=0,tAt=0,tOn=false;
+function thxShow(n){const prev=thxL[ti];ti=n;const cur=thxL[n];
+  if(cur.tagName==='VIDEO'){try{cur.currentTime=n===0?cur.currentTime:0}catch(_){}const p=cur.play();p&&p.catch(()=>{})}
+  cur.classList.add('show');if(prev!==cur){prev.classList.remove('show');if(prev.tagName==='VIDEO')setTimeout(()=>{if(!prev.classList.contains('show'))prev.pause()},1700)}
+  const nx=thxL[(n+1)%thxL.length];if(nx.tagName==='VIDEO'&&nx.preload!=='auto')nx.preload='auto';
+  l3.classList.add('sw');setTimeout(()=>{l3t.textContent=cur.dataset.l;l3.classList.remove('sw')},500);tAt=performance.now()}
+setInterval(()=>{const s=sc[i],on=s.id==='s10'&&s.classList.contains('k1');
+  if(!on){if(tOn){tOn=false;thxL.forEach(v=>v.tagName==='VIDEO'&&v.pause())}return}
+  if(!tOn){tOn=true;thxShow(ti===0?0:ti);return}
+  const dur=ti===0?11000:7000;if(performance.now()-tAt>dur)thxShow((ti+1)%thxL.length)},250);
 
 // vista relatore + cronometro
 const mk=()=>document.createElement('div'),pn=mk(),pt=mk(),ps=mk(),pnext=mk();
