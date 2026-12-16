@@ -1,0 +1,6 @@
+{
+  "buildCommand": "mkdir -p dist && cp *.html *.jpg *.mp4 dist/ && for f in montaggio showreel programma fest100; do cat $f.mp4.part* > dist/$f.mp4; done && ls -la dist",
+  "outputDirectory": "dist",
+  "installCommand": "",
+  "framework": null
+}
